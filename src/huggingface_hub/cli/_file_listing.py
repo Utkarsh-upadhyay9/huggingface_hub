@@ -50,9 +50,11 @@ def format_size(size: int | float, human_readable: bool = False) -> str:
         return str(size)
 
     for unit in ["B", "KB", "MB", "GB", "TB"]:
-        if size < 1000:
-            if unit == "B":
+        if unit == "B":
+            if size < 1000:
                 return f"{size} {unit}"
+        # Compare the value as displayed (1 decimal) so that e.g. 999_950 rolls over to "1.0 MB" and not "1000.0 KB"
+        elif float(f"{size:.1f}") < 1000:
             return f"{size:.1f} {unit}"
         size /= 1000
     return f"{size:.1f} PB"
