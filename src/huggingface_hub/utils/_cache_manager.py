@@ -995,7 +995,8 @@ def _format_size(num: int) -> str:
     """
     num_f = float(num)
     for unit in ["", "K", "M", "G", "T", "P", "E", "Z"]:
-        if abs(num_f) < 1000.0:
+        # Compare the value as displayed (1 decimal) so that e.g. 999_950 rolls over to "1.0M" and not "1000.0K"
+        if float(f"{abs(num_f):.1f}") < 1000.0:
             return f"{num_f:3.1f}{unit}"
         num_f /= 1000.0
     return f"{num_f:.1f}Y"
